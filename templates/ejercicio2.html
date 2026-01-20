@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Ejercicio 2: Nombre más largo</h1>
+
+    {% if resultado %}
+        <h2>Resultado:</h2>
+        <p>Nombre más largo: <strong>{{ resultado.nombre }}</strong></p>
+        <p>Cantidad de caracteres: {{ resultado.longitud }}</p>
+        <a href="{{ url_for('index') }}">Volver al menú</a>
+    {% else %}
+        <form method="POST">
+            <label>Nombre 1: <input type="text" name="nombre1" required></label><br><br>
+            <label>Nombre 2: <input type="text" name="nombre2" required></label><br><br>
+            <label>Nombre 3: <input type="text" name="nombre3" required></label><br><br>
+            <button type="submit">Enviar</button>
+        </form>
+        <a href="{{ url_for('index') }}">Volver al menú</a>
+    {% endif %}
+</body>
+</html>

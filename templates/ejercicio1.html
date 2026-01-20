@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Ejercicio 1: Promedio y Aprobación</h1>
+
+    {% if resultado %}
+        <h2>Resultado:</h2>
+        <p>Promedio: {{ resultado.promedio }}</p>
+        <p>Estado: {{ resultado.estado }}</p>
+        <a href="{{ url_for('index') }}">Volver al menú</a>
+    {% else %}
+        <form method="POST">
+            <label>Nota 1 (10–70): <input type="number" name="nota1" min="10" max="70" required></label><br><br>
+            <label>Nota 2 (10–70): <input type="number" name="nota2" min="10" max="70" required></label><br><br>
+            <label>Nota 3 (10–70): <input type="number" name="nota3" min="10" max="70" required></label><br><br>
+            <label>Asistencia (0–100): <input type="number" name="asistencia" min="0" max="100" required></label><br><br>
+            <button type="submit">Enviar</button>
+        </form>
+        <a href="{{ url_for('index') }}">Volver al menú</a>
+    {% endif %}
+</body>
+</html>
